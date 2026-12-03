@@ -14,6 +14,8 @@
 
 <!-- d-flex + flex-column + min-vh-100 lets the footer stick to the bottom on short pages -->
 <body class="d-flex flex-column min-vh-100">
+    <!-- Skip link: lets keyboard and screen reader users jump past the menu. Hidden until focused with Tab. -->
+    <a class="skip-link" href="#main">Skip to main content</a>
 
     <!-- 
     ============================= NAVBAR =============================
@@ -58,7 +60,7 @@
         </div>
     </nav>
 
- <main class="about-page container">
+ <main id="main" tabindex="-1" class="about-page container">
 
     <!-- About the brand: image left, text right -->
     <section class="about-row row align-items-center g-4 lg:g-5">

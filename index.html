@@ -14,6 +14,8 @@
 
 <!-- d-flex + flex-column + min-vh-100 lets the footer stick to the bottom on short pages -->
 <body class="d-flex flex-column min-vh-100">
+    <!-- Skip link: lets keyboard and screen reader users jump past the menu. Hidden until focused with Tab. -->
+    <a class="skip-link" href="#main">Skip to main content</a>
 
     <!-- 
     ============================= NAVBAR =============================
@@ -90,7 +92,7 @@
         </div>
     </header>
     <!-- ============================= BODY ============================= -->
-    <main>
+    <main id="main" tabindex="-1">
         
         <!-- Row 1: Featured Shirts Section, three equal columns, stacks on phones -->
         <section class="fs-section py-12" id="features">

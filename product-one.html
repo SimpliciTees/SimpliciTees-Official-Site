@@ -24,6 +24,8 @@
 </head>
 
 <body class="product-page">
+    <!-- Skip link: lets keyboard and screen reader users jump past the menu. Hidden until focused with Tab. -->
+    <a class="skip-link" href="#main">Skip to main content</a>
 
    <!-- 
     ============================= NAVBAR =============================
@@ -68,7 +70,7 @@
     </nav>
 
     <!-- PRODUCT SECTION -->
-    <main class="product-preview container">
+    <main id="main" tabindex="-1" class="product-preview container">
 
         <div class="row g-4 lg:g-8 align-items-start">
 

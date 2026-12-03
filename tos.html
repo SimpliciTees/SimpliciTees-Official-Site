@@ -14,6 +14,8 @@
 
 <!-- d-flex + flex-column + min-vh-100 lets the footer stick to the bottom on short pages -->
 <body class="d-flex flex-column min-vh-100">
+    <!-- Skip link: lets keyboard and screen reader users jump past the menu. Hidden until focused with Tab. -->
+    <a class="skip-link" href="#main">Skip to main content</a>
 
     <!-- 
     ============================= NAVBAR =============================
@@ -70,7 +72,7 @@
     </header>
 
 
-  <main id="main" class="legal-page container mx-auto">
+  <main id="main" tabindex="-1" class="legal-page container mx-auto">
 
 
   <section class="legal-intro">
