@@ -108,11 +108,11 @@ picture {
 .general-hero {
     width: 100%;
     min-height: 400px;
-    background-color: light-dark( #5c5c5c, #0f0f0f);
+    background-color: light-dark(#f5f2e9, #262116);
 }
 
 .general-hero-foreground {
-    color: #e0e0e0;
+    color: var(--bs-fg-body);
 }
 
 /* --------------------------- Homepage --------------------------- */
@@ -274,7 +274,9 @@ header .btn-primary {
 
 /* --------------------------- Contact Page --------------------------- */
 
-.contact-page {
+/* White page background (near-black in dark mode), as in the mockup */
+.contact-page,
+.plain-page {
     background-color: light-dark(#ffffff, #0e0d0c);
 }
 
@@ -326,7 +328,7 @@ header .btn-primary {
 
 footer {
     color: var(--footer-color);
-    background-color: light-dark( #0d1b1e, #0e0e0e);
+    background-color: light-dark( #0d1b1e, #0e0d0c);
 }
 
 .footer-border-custom {
@@ -384,12 +386,12 @@ footer a:hover {
 /* Brand colors from the client: maroon #6F1A07, cream #F5F2E9, copper #A8763E.
    Dark mode values are lighter tints of the same colors, since the brand only supplies light values. */
 .product-page {
-    --brand-cream: light-dark(#F5F2E9, #191919);
+    --brand-cream: light-dark(#F5F2E9, #1e180d);
     --brand-maroon: light-dark(#6F1A07, #d9876f);
     --brand-maroon-solid: light-dark(#6F1A07, #8f3a24);
     --brand-tan: #A8763E;
     --brand-tan-soft: light-dark(#F5F2E9, #2a2620);
-    --panel-bg: light-dark(#eae8e8, #1c1c1c);
+    --panel-bg: light-dark(#eae8e8, #151717);
     --line-color: light-dark(#808080, #5a5a5a);
     --muted-text: light-dark(#5a5a5a, #a5a5a5);
 }
