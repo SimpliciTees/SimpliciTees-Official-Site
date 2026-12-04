@@ -48,6 +48,11 @@ a, .a {
   letter-spacing: -0.03em;
 }
 
+/* <picture> wrappers don't affect layout; the <img> inside is styled as before */
+picture {
+    display: contents;
+}
+
 /* Hide light-mode elements when in dark mode */
 [data-bs-theme=dark] .display-light {
     display: none;
@@ -151,7 +156,7 @@ header .btn-primary {
 
 .shop-hero-description {
     color: light-dark(#ffffff, #b2ad9d);
-    font-size: clamp(0.6rem, 1.6vw, 1.05rem);
+    font-size: clamp(0.875rem, 1.6vw, 1.05rem);
     letter-spacing: 0.15em;
     text-align: center;
 }
@@ -181,7 +186,7 @@ header .btn-primary {
 /* ============================= BODY ============================= */
 
 .home-m-custom {
-    margin-top: clamp(5rem, 8vw, 10rem);
+    margin-top: clamp(3rem, 6vw, 6rem);
 }
 
 .ratings {
@@ -203,6 +208,15 @@ header .btn-primary {
 .fs-border-color:hover {
     transition: border-color 0.85s ease;
     border-color: light-dark( #6f1a07, #531304);
+}
+
+/* Card title changes color on hover */
+.fs-border-color h3 {
+    transition: color 0.25s ease;
+}
+
+.fs-border-color:hover h3 {
+    color: light-dark(#6f1a07, #a8763e);
 }
 
 .fs-img-bg {

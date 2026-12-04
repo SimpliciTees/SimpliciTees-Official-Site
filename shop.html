@@ -5,6 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> Shop Comfortable Tees | SimpliciTees </title>
 
+    <!-- Search results and link previews -->
+    <meta name="description" content="Shop SimpliciTees: thoughtfully made basic tees in soft, breathable cotton.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SimpliciTees">
+    <meta property="og:title" content="Shop Comfortable Tees | SimpliciTees">
+    <meta property="og:description" content="Shop SimpliciTees: thoughtfully made basic tees in soft, breathable cotton.">
+    <meta property="og:url" content="https://simplicitees.github.io/SimpliciTees-Official-Site/shop.html">
+    <meta property="og:image" content="https://simplicitees.github.io/SimpliciTees-Official-Site/images/og-image.jpg">
+    <meta property="og:image:alt" content="SimpliciTees logo next to three friends wearing SimpliciTees shirts">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Browser tab and home screen icons -->
+    <link rel="icon" type="image/png" href="images/logos/favicon.png">
+    <link rel="apple-touch-icon" href="images/logos/apple-touch-icon.png">
+
     <!-- Bootstrap 6 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
 
@@ -28,8 +43,10 @@
     <nav class="navbar md:navbar-expand sticky-top">
         <div class="container-fluid px-11 py-4">
             <a class="navbar-brand" href="index.html">
-                <img class="display-light" src="images/logos/primary_light.png" alt="SimpliciTees">
-                <img class="display-dark" src="images/logos/primary_dark.png" alt="SimpliciTees">
+                <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="images/logos/primary_dark.png">
+                    <img src="images/logos/primary_light.png" alt="SimpliciTees">
+                </picture>
             </a>
             
             <!-- Navbar Hamburger Button -->
@@ -64,8 +81,8 @@
     <header class="shop-hero hero-query position-relative d-flex align-items-center overflow-hidden">
         
         <!-- Background -->
-        <img class="display-light position-absolute top-0 start-0 w-100 h-100 object-fit-cover z-0 opacity-50" src="images/banners/shop_hero_light.png" alt="Shop hero background">
-        <img class="display-dark position-absolute top-0 start-0 w-100 h-100 object-fit-cover z-0 opacity-25" src="images/banners/shop_hero_light.png" alt="Shop hero background">
+        <img class="display-light position-absolute top-0 start-0 w-100 h-100 object-fit-cover z-0 opacity-50" src="images/banners/shop_hero_light.webp" alt="">
+        <img class="display-dark position-absolute top-0 start-0 w-100 h-100 object-fit-cover z-0 opacity-25" src="images/banners/shop_hero_light.webp" alt="">
 
         <!-- Foreground -->
         <div class="general-hero-foreground container-fluid px-4 md:px-11 py-5 md:py-12 position-relative z-2 text-center lg:text-start">
@@ -94,7 +111,7 @@
 
                             <!-- Top Image -->
                             <a href="product-one.html" class="fg-1 text-decoration-none">
-                                <img class="fs-img-bg  card-img-top img-fluid" src="images/products/dont_be_late.png" alt="Don't Be Late Tee">
+                                <img class="fs-img-bg  card-img-top img-fluid" src="images/products/dont_be_late.webp" alt="Don't Be Late Tee" loading="lazy">
                             </a>
 
                             <!-- Bottom Text -->
@@ -103,6 +120,7 @@
                                 <p class="card-text">
                                     A friendly reminder you can wear. Comes in white, dark gray, and brown, so there’s an easy match for busy weekdays and slow weekends.
                                 </p>
+                                <p class="shop-price fw-semibold mt-3 mb-0">&#8369;499.00</p>
                             </div>
                         </div>
                     </div>
@@ -113,7 +131,7 @@
 
                             <!-- Top Image -->
                             <a href="product-two.html" class="fg-1 text-decoration-none">
-                                <img class="fs-img-bg card-img-top img-fluid" src="images/products/everyday_comfort.png" alt="Everyday Comfort Tee">
+                                <img class="fs-img-bg card-img-top img-fluid" src="images/products/everyday_comfort.webp" alt="Everyday Comfort Tee" loading="lazy">
                             </a>
 
                             <!-- Bottom Text -->
@@ -122,6 +140,7 @@
                                 <p class="card-text">
                                     Made for everyday comfort with a premium feel. Relaxed fit made with breathable cotton – everything you want from your daily wear.
                                 </p>
+                                <p class="shop-price fw-semibold mt-3 mb-0">&#8369;499.00</p>
                             </div>
                         </div>
                     </div>
@@ -132,7 +151,7 @@
 
                             <!-- Top Image -->
                             <a href="product-three.html" class="fg-1 text-decoration-none">
-                                <img class="fs-img-bg card-img-top img-fluid" src="images/products/do_good_work.png" alt="Do Good Work Tee">
+                                <img class="fs-img-bg card-img-top img-fluid" src="images/products/do_good_work.webp" alt="Do Good Work Tee" loading="lazy">
                             </a>
 
                             <!-- Bottom Text -->
@@ -141,6 +160,7 @@
                                 <p class="card-text">
                                     A simple message for anyone who takes pride in what they do. Deep black fabric with an understated design, perfect for work or class.
                                 </p>
+                                <p class="shop-price fw-semibold mt-3 mb-0">&#8369;499.00</p>
                             </div>
                         </div>
                     </div>
@@ -162,8 +182,10 @@
                     <div class="card-body p-0 d-flex flex-column">
                         
                         <div class="mb-3">
-                            <img class="display-light rounded-3 object-fit-cover" style="width: 72px; height: 72px;" src="images/icons/customer_profile_light.svg" alt="">
-                            <img class="display-dark rounded-3 object-fit-cover" style="width: 72px; height: 72px;" src="images/icons/customer_profile_dark.svg" alt="">
+                            <picture>
+                                <source media="(prefers-color-scheme: dark)" srcset="images/icons/customer_profile_dark.svg">
+                                <img class="rounded-3 object-fit-cover" style="width: 72px; height: 72px;" src="images/icons/customer_profile_light.svg" alt="" loading="lazy">
+                            </picture>
                         </div>
                         
                         <p class="ratings h3"><span aria-hidden="true">★★★★☆</span><span class="visually-hidden">Rated 4 out of 5 stars</span></p>
@@ -184,8 +206,10 @@
                     <div class="card-body p-0 d-flex flex-column">
                         
                         <div class="mb-3">
-                            <img class="display-light rounded-3 object-fit-cover" style="width: 72px; height: 72px;" src="images/icons/customer_profile_light.svg" alt="">
-                            <img class="display-dark rounded-3 object-fit-cover" style="width: 72px; height: 72px;" src="images/icons/customer_profile_dark.svg" alt="">
+                            <picture>
+                                <source media="(prefers-color-scheme: dark)" srcset="images/icons/customer_profile_dark.svg">
+                                <img class="rounded-3 object-fit-cover" style="width: 72px; height: 72px;" src="images/icons/customer_profile_light.svg" alt="" loading="lazy">
+                            </picture>
                         </div>
                         
                         <p class="ratings h3"><span aria-hidden="true">★★★★☆</span><span class="visually-hidden">Rated 4 out of 5 stars</span></p>
@@ -206,8 +230,10 @@
                     <div class="card-body p-0 d-flex flex-column">
                         
                         <div class="mb-3">
-                            <img class="display-light rounded-3 object-fit-cover" style="width: 72px; height: 72px;" src="images/icons/customer_profile_light.svg" alt="">
-                            <img class="display-dark rounded-3 object-fit-cover" style="width: 72px; height: 72px;" src="images/icons/customer_profile_dark.svg" alt="">
+                            <picture>
+                                <source media="(prefers-color-scheme: dark)" srcset="images/icons/customer_profile_dark.svg">
+                                <img class="rounded-3 object-fit-cover" style="width: 72px; height: 72px;" src="images/icons/customer_profile_light.svg" alt="" loading="lazy">
+                            </picture>
                         </div>
                         
                         <p class="ratings h3"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">Rated 5 out of 5 stars</span></p>
@@ -237,8 +263,10 @@
                 <div class="col-12 md:col-4 text-center md:text-start">
                     <a href="index.html" class="d-inline-flex align-items-center text-white text-decoration-none">
                         <!-- Replace with your actual logo <img> or <svg> -->
-                        <img class="display-light" src="images/logos/secondary_white.png" alt="SimpliciTees" height="48">
-                        <img class="display-dark" src="images/logos/secondary_dark.png" alt="SimpliciTees" height="48">
+                        <picture>
+                            <source media="(prefers-color-scheme: dark)" srcset="images/logos/secondary_dark.png">
+                            <img src="images/logos/secondary_white.png" alt="SimpliciTees" height="48" loading="lazy">
+                        </picture>
                     </a>
                 </div>
 

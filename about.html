@@ -5,6 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> About Us | SimpliciTees </title>
 
+    <!-- Search results and link previews -->
+    <meta name="description" content="Meet SimpliciTees, a small team making simple, comfortable tees for everyday wear.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SimpliciTees">
+    <meta property="og:title" content="About Us | SimpliciTees">
+    <meta property="og:description" content="Meet SimpliciTees, a small team making simple, comfortable tees for everyday wear.">
+    <meta property="og:url" content="https://simplicitees.github.io/SimpliciTees-Official-Site/about.html">
+    <meta property="og:image" content="https://simplicitees.github.io/SimpliciTees-Official-Site/images/og-image.jpg">
+    <meta property="og:image:alt" content="SimpliciTees logo next to three friends wearing SimpliciTees shirts">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Browser tab and home screen icons -->
+    <link rel="icon" type="image/png" href="images/logos/favicon.png">
+    <link rel="apple-touch-icon" href="images/logos/apple-touch-icon.png">
+
     <!-- Bootstrap 6 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
 
@@ -28,8 +43,10 @@
     <nav class="navbar md:navbar-expand sticky-top">
         <div class="container-fluid px-11 py-4">
             <a class="navbar-brand" href="index.html">
-                <img class="display-light" src="images/logos/primary_light.png" alt="SimpliciTees">
-                <img class="display-dark" src="images/logos/primary_dark.png" alt="SimpliciTees">
+                <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="images/logos/primary_dark.png">
+                    <img src="images/logos/primary_light.png" alt="SimpliciTees">
+                </picture>
             </a>
             
             <!-- Navbar Hamburger Button -->
@@ -68,7 +85,7 @@
     <!-- About the brand: image left, text right -->
     <section class="about-row row align-items-center g-4 lg:g-5">
       <div class="md:col-6">
-        <img src="images/t-shirt1.png" class="about-image" alt="Person lying on the grass in a white SimpliciTees shirt with a light blue 'Need sun to grow' print and a yellow cap">
+        <img src="images/t-shirt1.webp" class="about-image" alt="Person lying on the grass in a white SimpliciTees shirt with a light blue 'Need sun to grow' print and a yellow cap">
       </div>
       <div class="md:col-6">
         <p class="about-eyebrow">About the brand</p>
@@ -87,7 +104,7 @@
         <p>So we made our own: simple, comfy, and made to be worn on repeat. We're a tiny team, and every piece is one we'd happily wear ourselves.</p>
       </div>
       <div class="md:col-6 order-1 md:order-2">
-        <img src="images/t-shirt2.png" class="about-image" alt="Two smiling people wearing cream SimpliciTees shirts with light blue chest patches and baseball caps">
+        <img src="images/t-shirt2.webp" class="about-image" alt="Two smiling people wearing cream SimpliciTees shirts with light blue chest patches and baseball caps" loading="lazy">
       </div>
     </section>
 
@@ -149,8 +166,10 @@
                 <div class="col-12 md:col-4 text-center md:text-start">
                     <a href="index.html" class="d-inline-flex align-items-center text-white text-decoration-none">
                         <!-- Replace with your actual logo <img> or <svg> -->
-                        <img class="display-light" src="images/logos/secondary_white.png" alt="SimpliciTees" height="48">
-                        <img class="display-dark" src="images/logos/secondary_dark.png" alt="SimpliciTees" height="48">
+                        <picture>
+                            <source media="(prefers-color-scheme: dark)" srcset="images/logos/secondary_dark.png">
+                            <img src="images/logos/secondary_white.png" alt="SimpliciTees" height="48" loading="lazy">
+                        </picture>
                     </a>
                 </div>
 

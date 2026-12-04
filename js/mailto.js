@@ -123,6 +123,20 @@ nextBtn.addEventListener("click", function () { showSlide(slideIndex + 1); });
 thumbs.forEach(function (thumb, i) {
     thumb.addEventListener("click", function () { showSlide(i); });
 });
+
+// Swipe left or right on the large image to change it
+const preview = document.querySelector(".product-image-preview");
+let touchStartX = null;
+preview.addEventListener("touchstart", function (event) {
+    touchStartX = event.touches[0].clientX;
+}, { passive: true });
+preview.addEventListener("touchend", function (event) {
+    if (touchStartX === null) return;
+    const distance = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(distance) > 40) showSlide(slideIndex + (distance < 0 ? 1 : -1));
+    touchStartX = null;
+});
+
 prevBtn.hidden = nextBtn.hidden = slides.length < 2;
 showSlide(0);
 
