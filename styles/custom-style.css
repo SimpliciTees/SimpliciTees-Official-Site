@@ -18,6 +18,9 @@ html::-webkit-scrollbar {
     --bs-bg-body: light-dark(#f5f2e9, #1e180d);
     --bs-fg-body: light-dark(#0d1b1e, #b2ad9d);
 
+    /* Focus outline color, visible in light and dark mode */
+    --focus-ring: #A8763E;
+
     /* Typography */
     --bs-body-font-family: "Work Sans", Arial, sans-serif;
     --heading-font-family: "DM Sans", Arial, sans-serif;
@@ -222,22 +225,20 @@ header .btn-primary {
 
 /* Why Choose Us Section */
 
+/* Only the left border highlights the active point (fading failed contrast) */
 .feature-item {
     border-left: 5px solid transparent;
     padding-left: 1.5rem;
     padding-top: 1rem;
     padding-bottom: 1rem;
-    opacity: 0.45;
-    transition: opacity 0.75s ease, border-color 0.25s ease;
-    cursor: pointer;
+    transition: border-color 0.25s ease;
 }
 
 /* Default active state (for the first item) when nothing in the list is hovered */
 .feature-list:not(:has(.feature-item:hover)) .feature-item:first-child,
-  
+
 /* Active state for whichever item is currently being hovered */
 .feature-item:hover {
-    opacity: 1;
     border-left-color: light-dark( #6f1a07, #531304);
 }
 
@@ -326,7 +327,10 @@ footer a:hover {
     color: var(--footer-hover-color);
 }
 
+/* 44px minimum tap size */
 .footer-social-btn {
+    width: 44px;
+    height: 44px;
     background-color: light-dark(#e8e8e8, #b2ad9d);
     color: light-dark(#0d1b1e, #0e0d0c);
 }
@@ -348,7 +352,6 @@ footer a:hover {
 /* Tablet and mobile touch responsiveness */
 @media (hover: none) and (pointer: coarse) {
     .feature-item {
-        opacity: 0.45;
         min-height: 80px;
         padding: 1.25rem 1rem;
         -webkit-tap-highlight-color: transparent;
@@ -413,7 +416,7 @@ footer a:hover {
     display: none;
 }
 
-/* Product photos are 4:5, so they fill the panel. Transparent PNGs show the grey panel behind them. */
+/* Product photos are 4:5, so they fill the panel. Transparent PNGs show the gray panel behind them. */
 .product-image {
     display: block;
     width: 100%;
@@ -487,7 +490,7 @@ footer a:hover {
 }
 
 .product-thumb:focus-visible {
-    outline: 3px solid #0d6efd;
+    outline: 3px solid var(--focus-ring);
     outline-offset: 2px;
 }
 
@@ -561,7 +564,7 @@ footer a:hover {
     margin-left: 0.35rem;
 }
 
-.colour-swatch {
+.color-swatch {
     display: inline-block;
     width: 36px;
     height: 36px;
@@ -570,7 +573,7 @@ footer a:hover {
     cursor: pointer;
 }
 
-.colour-swatch:has(input:checked) {
+.color-swatch:has(input:checked) {
     outline: 2px solid var(--brand-tan);
     outline-offset: 3px;
 }
@@ -594,14 +597,15 @@ footer a:hover {
     background-color: var(--brand-tan-soft);
 }
 
+/* Black text passes contrast on tan; white didn't */
 .size-option:has(input:checked) {
-    color: #ffffff;
+    color: #000000;
     background-color: var(--brand-tan);
 }
 
-.colour-swatch:has(input:focus-visible),
+.color-swatch:has(input:focus-visible),
 .size-option:has(input:focus-visible) {
-    outline: 3px solid #0d6efd;
+    outline: 3px solid var(--focus-ring);
     outline-offset: 3px;
 }
 
@@ -646,7 +650,7 @@ footer a:hover {
 }
 
 .qty-stepper:has(:focus-visible) {
-    outline: 3px solid #0d6efd;
+    outline: 3px solid var(--focus-ring);
     outline-offset: 2px;
 }
 
@@ -670,7 +674,7 @@ footer a:hover {
 }
 
 .buy-now:focus-visible {
-    outline: 3px solid #0d6efd;
+    outline: 3px solid var(--focus-ring);
     outline-offset: 3px;
 }
 
@@ -740,7 +744,7 @@ footer a:hover {
 }
 
 .faq-item summary:focus-visible {
-    outline: 3px solid #0d6efd;
+    outline: 3px solid var(--focus-ring);
     outline-offset: 2px;
 }
 
@@ -795,7 +799,7 @@ footer a:hover {
 }
 
 .related-card-link:focus-visible {
-    outline: 3px solid #0d6efd;
+    outline: 3px solid var(--focus-ring);
     outline-offset: 6px;
     border-radius: 16px;
 }
@@ -957,7 +961,7 @@ footer a:hover {
     text-align: center;
 }
 
-/* Maroon pill heading, same colours as the homepage button */
+/* Maroon pill heading, same colors as the homepage button */
 .faq-pill {
     display: block;
     max-width: 600px;
@@ -996,8 +1000,7 @@ footer a:hover {
 
 /* --------------------------- Skip link --------------------------- */
 
-/* Lets keyboard and screen reader users jump past the menu straight to the content.
-   Hidden off-screen until it receives focus (first Tab press on the page). */
+/* Hidden until focused with Tab */
 .skip-link {
     position: absolute;
     top: 0.5rem;
@@ -1018,7 +1021,53 @@ footer a:hover {
     outline-offset: 2px;
 }
 
-/* tabindex="-1" on <main> lets the skip link move focus there; no outline needed on the whole section. */
+/* <main> is focusable only for the skip link; no outline */
 main:focus {
     outline: none;
+}
+
+
+/* --------------------------- Accessibility --------------------------- */
+
+/* Same focus outline everywhere; !important overrides Bootstrap's */
+:focus-visible {
+    outline: 3px solid var(--focus-ring) !important;
+    outline-offset: 2px;
+}
+
+/* Except <main> (skip link target) */
+main:focus-visible {
+    outline: none !important;
+}
+
+/* 44px minimum tap size */
+.navbar-nav .nav-link,
+footer li a,
+footer .small a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+/* Invisible 4px extension: 44px tap area, button stays 38px so it fits beside the logo */
+.navbar-toggler {
+    position: relative;
+}
+
+.navbar-toggler::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+}
+
+/* Turns off animations when "reduce motion" is on */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

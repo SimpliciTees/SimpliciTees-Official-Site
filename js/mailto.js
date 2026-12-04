@@ -10,7 +10,7 @@ const qtyInput = document.getElementById("quantity");
 const buyNow = document.getElementById("buyNow");
 const notice = document.getElementById("mailNotice");
 const orderText = document.getElementById("orderText");
-const colourName = document.getElementById("colourName");
+const colorName = document.getElementById("colorName");
 
 const phpPlain = new Intl.NumberFormat("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -30,21 +30,21 @@ function updateQuantity() {
 // Builds the email, then points the BUY NOW link at it
 function buildOrder() {
     const qty = updateQuantity();
-    const colour = chosen("colour");
+    const color = chosen("color");
     const size = chosen("size");
     const subtotal = "PHP " + phpPlain.format(UNIT_PRICE * qty);
 
-    // Shows the selected colour name next to the "Color:" label
-    colourName.textContent = colour;
+    // Shows the selected color name next to the "Color:" label
+    colorName.textContent = color;
 
-    const subject = "Order: " + PRODUCT_NAME + " (" + colour + ", " + size + ", x" + qty + ")";
+    const subject = "Order: " + PRODUCT_NAME + " (" + color + ", " + size + ", x" + qty + ")";
     const body = [
         "Hello,",
         "",
         "I'd like to order the following:",
         "",
         "Item: " + PRODUCT_NAME,
-        "Color: " + colour,
+        "Color: " + color,
         "Size: " + size,
         "Quantity: " + qty,
         "Price each: PHP " + phpPlain.format(UNIT_PRICE),
@@ -65,7 +65,7 @@ function buildOrder() {
     orderText.value = "To: " + ORDERS_EMAIL + "\r\nSubject: " + subject + "\r\n\r\n" + body;
 }
 
-document.querySelectorAll('input[name="colour"], input[name="size"]').forEach(function (input) {
+document.querySelectorAll('input[name="color"], input[name="size"]').forEach(function (input) {
     input.addEventListener("change", buildOrder);
 });
 

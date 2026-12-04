@@ -25,6 +25,14 @@ function updateNavbarOnScroll() {
     navbar.classList.toggle('navbar-scrolled', window.scrollY > 40);
 }
 
+/* ============================= MENU FOCUS ============================= */
+
+// Moves focus to the first link when the mobile menu opens
+const mainNav = document.getElementById('mainNav');
+mainNav?.addEventListener('shown.bs.drawer', function () {
+    mainNav.querySelector('.nav-link')?.focus();
+});
+
 /* ============================= INITIALIZATION ============================= */
 
 // Runs initial checks when the script loads
