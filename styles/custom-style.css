@@ -383,8 +383,7 @@ footer a:hover {
 
 /* --------------------------- Product Page --------------------------- */
 
-/* Brand colors from the client: maroon #6F1A07, cream #F5F2E9, copper #A8763E.
-   Dark mode values are lighter tints of the same colors, since the brand only supplies light values. */
+/* Brand colors from the client: maroon #6F1A07, cream #F5F2E9, copper #A8763E. */
 .product-page {
     --brand-cream: light-dark(#F5F2E9, #1e180d);
     --brand-maroon: light-dark(#6F1A07, #d9876f);

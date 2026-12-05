@@ -5,9 +5,13 @@ contactForm?.addEventListener("submit", (event) => {
 
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
+  const typedSubject = document.getElementById("subject").value.trim();
   const message = document.getElementById("message").value.trim();
 
-  const subject = encodeURIComponent(`Website inquiry from ${name}`);
+  // Uses the visitor's subject; falls back to a generic one if it's blank
+  const subject = encodeURIComponent(
+    typedSubject ? `[SimpliciTees] - ${typedSubject}` : `Website inquiry from ${name}`,
+  );
   const body = encodeURIComponent(
     `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
   );
